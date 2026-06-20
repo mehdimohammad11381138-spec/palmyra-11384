@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARQL Queries — Palmyra Heritage</title>
+  <meta name="description" content="Real SPARQL queries executed on Wikidata to explore Palmyra heritage data, demonstrating OPTIONAL, DISTINCT, UNION, FILTER, and REGEX." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Palmyra Heritage</a>
+        <ul class="nav__links">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="context.html" class="nav__link">Context</a></li>
+          <li><a href="methodology.html" class="nav__link">Methodology</a></li>
+          <li><a href="gaps.html" class="nav__link">Gaps</a></li>
+          <li><a href="sparql.html" class="nav__link nav__link--active">SPARQL</a></li>
+          <li><a href="llm-enrichment.html" class="nav__link">LLM Enrichment</a></li>
+          <li><a href="rdf-triples.html" class="nav__link">RDF Triples</a></li>
+          <li><a href="evaluation.html" class="nav__link">Evaluation</a></li>
+          <li><a href="challenges.html" class="nav__link">Challenges</a></li>
+          <li><a href="llm-comparison.html" class="nav__link">LLM Comparison</a></li>
+          <li><a href="report.html" class="nav__link">Report</a></li>
+          <li><a href="conclusion.html" class="nav__link">Conclusion</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__breadcrumb"><a href="index.html">Home</a> / SPARQL Queries</p>
+      <h1>SPARQL Queries</h1>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="space-y">
+
+        <!-- Overview -->
+        <div class="card fade-in-up">
+          <h2>Technical Evidence</h2>
+          <p>The following queries represent the actual technical exploration conducted within the <strong>Wikidata Query Service</strong>. These screenshots provide empirical proof of the data extraction process used to identify heritage monuments and their corresponding metadata.</p>
+        </div>
+
+        <!-- Query 1 -->
+        <div class="card card--accent fade-in-up">
+          <h2>Query 1: Extracting Monument Descriptions</h2>
+          <p><strong>Objective:</strong> To retrieve a comprehensive list of items in Palmyra along with their English labels and descriptions to understand the baseline documentation level.</p>
+          
+          <pre class="code-block">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
+PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+
+SELECT DISTINCT ?item ?itemLabel ?description
+WHERE {
+  ?item wdt:P131 wd:Q5747 ;
+        rdfs:label ?itemLabel ;
+        schema:description ?description .
+  FILTER (lang(?description) = "en")
+}
+ORDER BY ?itemLabel
+LIMIT 20</pre>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Wikidata Query Execution</h3>
+            <img src="images/sparql_monuments.png" alt="SPARQL Results for Monument Descriptions" class="evidence-img" />
+            <p class="caption">Real-time execution result showing successfully retrieved monument IRIs and their academic descriptions.</p>
+          </div>
+        </div>
+
+        <!-- Query 2 -->
+        <div class="card card--accent fade-in-up">
+          <h2>Query 2: Temporal Data & Optional Properties</h2>
+          <p><strong>Objective:</strong> Identifying temporal gaps by attempting to retrieve construction and destruction dates, using <code>OPTIONAL</code> to handle missing data fields.</p>
+
+          <pre class="code-block">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
+PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+
+SELECT DISTINCT ?monument ?monumentLabel ?constructionDate ?destructionDate
+WHERE {
+  ?monument wdt:P131 wd:Q5747 ;
+           rdfs:label ?monumentLabel .
+  OPTIONAL { ?monument wdt:P580 ?constructionDate . }
+  OPTIONAL { ?monument wdt:P582 ?destructionDate . }
+}
+ORDER BY ?monumentLabel
+LIMIT 50</pre>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Temporal Gap Analysis</h3>
+            <img src="images/sparql_temporal.png" alt="SPARQL Results for Temporal Data" class="evidence-img" />
+            <p class="caption">Screenshot from the Wikidata endpoint demonstrating the presence of destruction dates but the significant absence of construction and restoration timelines.</p>
+          </div>
+        </div>
+
+        <!-- Query 3 -->
+        <div class="card card--accent fade-in-up">
+          <h2>Query 3: Architectural Categorization with REGEX</h2>
+          <p><strong>Objective:</strong> Filtering monuments based on architectural types using regular expressions to categorize Temples, Arches, and Theatres.</p>
+
+          <pre class="code-block">SELECT DISTINCT ?monument ?monumentLabel ?type
+WHERE {
+  ?monument wdt:P131 wd:Q5747 ;
+           rdfs:label ?monumentLabel ;
+           wdt:P31 ?type .
+  FILTER (REGEX(?monumentLabel, "Temple|Arch|Theatre", "i"))
+}
+ORDER BY ?monumentLabel</pre>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Pattern Matching Results</h3>
+            <img src="images/sparql_regex.png" alt="SPARQL Results for REGEX Filtering" class="evidence-img" />
+            <p class="caption">Evidence of successful architectural categorization through pattern matching on monument labels.</p>
+          </div>
+        </div>
+
+        <!-- Query 4 -->
+        <div class="card card--accent fade-in-up">
+          <h2>Query 4: Comprehensive Keyword Integration</h2>
+          <p><strong>Objective:</strong> A complex query integrating multiple SPARQL keywords to isolate monuments affected by the 2015-2017 conflict.</p>
+
+          <pre class="code-block">SELECT DISTINCT ?monument ?monumentLabel ?constructionDate ?destructionDate
+WHERE {
+  ?monument wdt:P131 wd:Q5747 ;
+           rdfs:label ?monumentLabel .
+  OPTIONAL { ?monument wdt:P580 ?constructionDate . }
+  OPTIONAL { ?monument wdt:P582 ?destructionDate . }
+  FILTER (
+    REGEX(?monumentLabel, "Temple|Arch|Theatre|Museum", "i") &&
+    (!BOUND(?destructionDate) || YEAR(?destructionDate) >= 2015)
+  )
+}
+ORDER BY ?monumentLabel
+LIMIT 30</pre>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Complex Data Synthesis</h3>
+            <img src="images/sparql_comprehensive.png" alt="SPARQL Results for Comprehensive Query" class="evidence-img" />
+            <p class="caption">Final technical proof showing the synthesis of architectural type, temporal data, and heritage status.</p>
+          </div>
+        </div>
+
+        <!-- Query 5 -->
+        <div class="card card--accent fade-in-up">
+          <h2>Query 5: Multilingual Label Discovery with UNION</h2>
+          <p><strong>Objective:</strong> Retrieving alternative labels for Palmyra's key monuments by combining two independent label sources with <code>UNION</code> — direct <code>rdfs:label</code> statements and Wikidata's <code>skos:altLabel</code> values — to assess how consistently monuments are documented across languages.</p>
+
+          <pre class="code-block">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;
+PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;
+
+SELECT DISTINCT ?monument ?label
+WHERE {
+  ?monument wdt:P131 wd:Q5747 .
+  {
+    ?monument rdfs:label ?label .
+  }
+  UNION
+  {
+    ?monument skos:altLabel ?label .
+  }
+}
+ORDER BY ?monument
+LIMIT 100</pre>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Combined Label Sources</h3>
+            <img src="images/sparql_discovery.png" alt="SPARQL Results for UNION Label Discovery" class="evidence-img" />
+            <p class="caption">Endpoint output merging preferred labels and alternative labels for the same monuments, returned in numerous languages (English, Arabic, French, Hebrew, Hindi, Japanese, and more) — evidence of how richly Palmyra's monuments are documented multilingually in Wikidata, in contrast to the English-only authenticity metadata identified as a gap.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Page Navigation -->
+      <div class="page-nav">
+        <a href="gaps.html">
+          <span class="page-nav__label">← Previous</span>
+          <span class="page-nav__title">Identifying Gaps</span>
+        </a>
+        <a href="llm-enrichment.html">
+          <span class="page-nav__label">Next →</span>
+          <span class="page-nav__title">LLM Enrichment</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 KE4H Project — The Authenticity of Tourism in Palmyra</p>
+      <p class="footer__sub">Academic Research &middot; Knowledge Engineering for Heritage</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

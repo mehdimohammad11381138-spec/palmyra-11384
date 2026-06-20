@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDF Triples — Palmyra Heritage</title>
+  <meta name="description" content="New RDF triples created to enrich the knowledge graph with information about Palmyra's authenticity, restoration methods, and post-conflict heritage status." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Palmyra Heritage</a>
+        <ul class="nav__links">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="context.html" class="nav__link">Context</a></li>
+          <li><a href="methodology.html" class="nav__link">Methodology</a></li>
+          <li><a href="gaps.html" class="nav__link">Gaps</a></li>
+          <li><a href="sparql.html" class="nav__link">SPARQL</a></li>
+          <li><a href="llm-enrichment.html" class="nav__link">LLM Enrichment</a></li>
+          <li><a href="rdf-triples.html" class="nav__link nav__link--active">RDF Triples</a></li>
+          <li><a href="evaluation.html" class="nav__link">Evaluation</a></li>
+          <li><a href="challenges.html" class="nav__link">Challenges</a></li>
+          <li><a href="llm-comparison.html" class="nav__link">LLM Comparison</a></li>
+          <li><a href="report.html" class="nav__link">Report</a></li>
+          <li><a href="conclusion.html" class="nav__link">Conclusion</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__breadcrumb"><a href="index.html">Home</a> / RDF Triples</p>
+      <h1>RDF Triples &amp; Enrichment</h1>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="space-y">
+
+        <!-- Overview -->
+        <div class="card fade-in-up">
+          <h2>Knowledge Graph Expansion</h2>
+          <p>This section presents the newly created RDF triples designed to bridge the gaps identified in existing Knowledge Graphs. By introducing custom properties and enriching existing entities with LLM-derived insights, we have created a more comprehensive digital record of Palmyra's post-conflict state.</p>
+        </div>
+
+        <!-- RDF Evidence -->
+        <div class="card card--accent fade-in-up">
+          <h2>Production Dataset View</h2>
+          <p>The following screenshot displays the enriched triples in Turtle format, ready for ingestion into a triplestore. This view highlights the integration of Wikidata IRIs with custom heritage properties.</p>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Enriched RDF Dataset</h3>
+            <img src="images/rdf_enrichment_real.webp" alt="Enriched RDF Triples Dataset View" class="evidence-img" />
+            <p class="caption">The dataset view confirms the successful mapping of qualitative AI insights into a machine-readable RDF format.</p>
+          </div>
+        </div>
+
+        <!-- Vocabulary Extension -->
+        <div class="card fade-in-up">
+          <h2>Vocabulary Extension</h2>
+          <pre class="code-block">@prefix ex: &lt;http://example.org/palmyra/&gt; .
+
+# Custom properties for heritage authenticity
+ex:restorationMethod "The physical method used to restore a cultural property" ;
+ex:authenticityStatus "The current assessment of site authenticity" ;
+ex:conflictImpact "Documented impact of the 2015-2017 conflict" ;
+ex:materialAuthenticity "Assessment of physical material integrity" .</pre>
+        </div>
+
+        <!-- Summary -->
+        <div class="card card--accent fade-in-up">
+          <h2>Enrichment Summary</h2>
+          <div class="stats">
+            <div class="stats__row">
+              <span class="stats__label">Monuments Enhanced</span>
+              <span class="stats__value">4 major sites</span>
+            </div>
+            <div class="stats__row">
+              <span class="stats__label">New Properties</span>
+              <span class="stats__value">7 custom properties</span>
+            </div>
+            <div class="stats__row">
+              <span class="stats__label">Total Triples Created</span>
+              <span class="stats__value">50+ new triples</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Page Navigation -->
+      <div class="page-nav">
+        <a href="llm-enrichment.html">
+          <span class="page-nav__label">← Previous</span>
+          <span class="page-nav__title">LLM Enrichment</span>
+        </a>
+        <a href="evaluation.html">
+          <span class="page-nav__label">Next →</span>
+          <span class="page-nav__title">Evaluation</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 KE4H Project — The Authenticity of Tourism in Palmyra</p>
+      <p class="footer__sub">Academic Research &middot; Knowledge Engineering for Heritage</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

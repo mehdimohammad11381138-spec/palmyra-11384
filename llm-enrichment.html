@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Enrichment — Palmyra Heritage</title>
+  <meta name="description" content="Actual AI interactions documenting the enrichment of Palmyra heritage knowledge through ChatGPT, Claude, and Gemini." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Palmyra Heritage</a>
+        <ul class="nav__links">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="context.html" class="nav__link">Context</a></li>
+          <li><a href="methodology.html" class="nav__link">Methodology</a></li>
+          <li><a href="gaps.html" class="nav__link">Gaps</a></li>
+          <li><a href="sparql.html" class="nav__link">SPARQL</a></li>
+          <li><a href="llm-enrichment.html" class="nav__link nav__link--active">LLM Enrichment</a></li>
+          <li><a href="rdf-triples.html" class="nav__link">RDF Triples</a></li>
+          <li><a href="evaluation.html" class="nav__link">Evaluation</a></li>
+          <li><a href="challenges.html" class="nav__link">Challenges</a></li>
+          <li><a href="llm-comparison.html" class="nav__link">LLM Comparison</a></li>
+          <li><a href="report.html" class="nav__link">Report</a></li>
+          <li><a href="conclusion.html" class="nav__link">Conclusion</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <p class="page-header__breadcrumb"><a href="index.html">Home</a> / LLM Enrichment</p>
+      <h1>LLM Enrichment</h1>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="space-y">
+
+        <!-- Overview -->
+        <div class="card fade-in-up">
+          <h2>Empirical AI Documentation</h2>
+          <p>This phase documents the actual interactions with <strong>Large Language Models (LLMs)</strong> to enrich the project's knowledge base. These conversations demonstrate the transition from structured data gaps to qualitative heritage insights through iterative prompting.</p>
+        </div>
+
+        <!-- Temple of Bel -->
+        <div class="card card--accent fade-in-up">
+          <h2>Case Study: Temple of Bel Restoration</h2>
+          <p><strong>Prompt:</strong> "What is the current restoration status of the Temple of Bel in Palmyra? Describe the restoration methods used and the authenticity challenges faced."</p>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Real AI Interaction</h3>
+            <img src="images/llm_bel_baalshamin.png" alt="ChatGPT interaction for Temple of Bel" class="evidence-img" />
+            <div class="llm-response-box">
+              <p><strong>Transcribed Response:</strong></p>
+              <blockquote>
+                The Temple of Bel is <strong>not fully restored as of 2026</strong>. Following its deliberate destruction by ISIS in August 2015, restoration efforts have focused primarily on <strong>emergency stabilization, documentation, and preservation of the surviving remains</strong>, rather than complete reconstruction. UNESCO and Syrian heritage authorities have prioritized safeguarding the surviving portico and preventing further deterioration while long-term reconstruction plans remain under discussion.
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baalshamin Correction -->
+        <div class="card card--accent fade-in-up">
+          <h2>Few-Shot Prompting & Verification</h2>
+          <p>During the enrichment process, the model was tested with few-shot examples to categorize monuments. This interaction also highlights the critical role of human verification when the model identifies a "pattern break" for the Temple of Baalshamin.</p>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Claude Interaction</h3>
+            <img src="images/llm_interaction_1.webp" alt="Claude interaction for Baalshamin" class="evidence-img" />
+            <div class="llm-response-box">
+              <p><strong>Transcribed Response:</strong></p>
+              <blockquote>
+                I should flag something before filling this in: the Temple of Baalshamin in Palmyra was destroyed by ISIS in 2015, and to my knowledge it hasn't actually been restored — unlike the two examples you gave, which were real restoration projects. Let me check on the current status rather than guess.<br><br>
+                <strong>Temple of Baalshamin:</strong><br>
+                • <strong>Status:</strong> Destroyed (not restored)<br>
+                • <strong>Method:</strong> N/A — no physical reconstruction has taken place<br>
+                • <strong>Authenticity:</strong> N/A — there is no extant structure to assess for authenticity
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chain of Thought -->
+        <div class="card card--accent fade-in-up">
+          <h2>Chain-of-Thought: Defining Authenticity</h2>
+          <p>Guiding the AI through step-by-step reasoning allowed for a more nuanced definition of <strong>Composite Authenticity</strong>, moving beyond binary "authentic vs. fake" classifications.</p>
+
+          <div class="evidence-box">
+            <h3>Visual Proof: Step-by-Step Reasoning</h3>
+            <img src="images/llm_cot_authenticity.png" alt="AI Chain-of-Thought for Authenticity" class="evidence-img" />
+            <div class="llm-response-box">
+              <p><strong>Transcribed Reasoning:</strong></p>
+              <blockquote>
+                <strong>1. The Dimensions of Authenticity:</strong><br>
+                • <strong>Material Authenticity:</strong> Focuses on the physical "truthfulness" of the object—the original fabric, construction materials, and workmanship.<br>
+                • <strong>Experiential Authenticity:</strong> Relates to the "spirit and feeling" of a place. It addresses how a site is perceived and experienced by people.<br>
+                • <strong>Interpretive Authenticity:</strong> Concerns the narratives and meanings we assign to a site. It reflects how history is communicated.
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Page Navigation -->
+      <div class="page-nav">
+        <a href="sparql.html">
+          <span class="page-nav__label">← Previous</span>
+          <span class="page-nav__title">SPARQL Queries</span>
+        </a>
+        <a href="rdf-triples.html">
+          <span class="page-nav__label">Next →</span>
+          <span class="page-nav__title">RDF Triples</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 KE4H Project — The Authenticity of Tourism in Palmyra</p>
+      <p class="footer__sub">Academic Research &middot; Knowledge Engineering for Heritage</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>
